@@ -1,0 +1,32 @@
+flowchart TB
+    subgraph Users[Application users]
+      Admin[Admin]
+      SalesMgr[Sales Manager]
+      SalesRep[Sales Representative]
+      MarketingMgr[Marketing Manager]
+    end
+
+    subgraph Client[Client layer]
+      React["React SPA<br/>React Router · Reusable UI · Charts"]
+      DemoSite["Demonstration ERP website<br/>Page views · Downloads · Enquiries"]
+    end
+
+    subgraph Server[Node.js / Express application]
+      API[REST API routes]
+      Middleware["JWT authentication · RBAC<br/>Validation · Error handling"]
+      Controllers[Controllers]
+      Services["Domain services<br/>Accounts · Contacts · Leads · Activities · Scoring<br/>Campaigns · Analytics · Tasks"]
+      Socket[Socket.IO notification gateway]
+    end
+
+    subgraph Data[Data layer]
+      Mongo[("MongoDB<br/>Users · Companies · Contacts · Leads<br/>Activities · Campaigns · Tasks · Notifications")]
+    end
+
+    Users --> React
+    React <-->|HTTPS JSON| API
+    DemoSite -->|Visitor events| API
+    API --> Middleware --> Controllers --> Services
+    Services <-->|Mongoose| Mongo
+    Services --> Socket
+    Socket -->|Live updates| React
